@@ -2,64 +2,143 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: "Raleway", sans-serif;
 }
 
 body {
-  font-family: 'Segoe UI', sans-serif;
-  background-color: #0f172a;
-  color: #f8fafc;
-  padding: 2rem;
+  height: 100vh;
+  overflow: hidden;
 }
 
-h1 {
+.screen {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transition: transform 1s ease-in-out;
+}
+
+#welcome-screen {
+  background: linear-gradient(to bottom, #e6e6e6 60%, #0d73c7 40%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
   text-align: center;
-  color: #38bdf8;
-  margin-bottom: 2rem;
 }
 
-#container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
-  max-width: 1200px;
-  margin: 0 auto;
+#welcome-screen .logo h1 {
+  font-weight: 700;
+  color: #0a2b40;
+  font-size: 2rem;
 }
 
-.cartao {
-  background-color: #1e293b;
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-  cursor: pointer;
-  transition: background-color 0.3s ease;
+#welcome-screen .logo span {
+  color: #0a2b40;
+  font-weight: 700;
 }
 
-.cartao:hover {
-  background-color: #334155;
+.welcome-text {
+  margin-top: 10px;
+  font-style: italic;
+  color: #0a2b40;
+  font-size: 1.2rem;
 }
 
-.conteudo h3 {
-  margin-bottom: 0.5rem;
-  color: #7dd3fc;
+.arrow {
+  font-size: 2rem;
+  margin-top: 30px;
+  animation: bounce 1.2s infinite;
+  color: #0a2b40;
 }
 
-.pergunta {
-  font-weight: bold;
-  margin-bottom: 0.75rem;
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
-.resposta {
-  display: none;
-  color: #cbd5e1;
-  transition: all 0.3s ease;
+.continue {
+  color: white;
+  font-style: italic;
+  margin-top: 10px;
 }
 
-.cartao.ativo .resposta {
+/* Tela de login */
+#login-screen {
+  background: #0d73c7;
+  color: white;
+  transform: translateY(100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-box {
+  background: #0d73c7;
+  width: 90%;
+  max-width: 350px;
+  text-align: center;
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label {
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+input {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #ddd;
+  font-size: 1rem;
+}
+
+.forgot {
+  font-size: 0.85rem;
+  color: #fff;
+  text-align: left;
   display: block;
+  margin-bottom: 10px;
 }
 
-footer {
-  text-align: center;
-  margin-top: 2rem;
-  color: #94a3b8;
+.btn {
+  background: #0a2b40;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background: #09385c;
+}
+
+.secondary {
+  margin-top: 10px;
+}
+
+.new {
+  margin-top: 20px;
+}
+
+/* Animação de transição */
+#welcome-screen.hide {
+  transform: translateY(-100%);
+}
+
+#login-screen.show {
+  transform: translateY(0);
 }
